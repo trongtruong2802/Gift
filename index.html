@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body class="light-mode">
 
@@ -245,11 +245,17 @@
                                 <span>Tư gia nhà gái - Hoàn Kiếm, Hà Nội</span>
                             </div>
                             <div class="dress-code-tag">
-                                <strong>Dresscode:</strong> Áo dài truyền thống hoặc trang phục trang nhã
+                                <strong>Dresscode:</strong> Áo dài hoặc trang phục lịch sự
+                                <div class="dress-code-colors">
+                                    <span class="color-circle" style="background-color: #D32F2F;" title="Đỏ truyền thống"></span>
+                                    <span class="color-circle" style="background-color: #F48FB1;" title="Hồng pastel"></span>
+                                    <span class="color-circle" style="background-color: #FFE082;" title="Vàng nhạt"></span>
+                                    <span class="color-circle" style="background-color: #FFFFFF; border: 1px solid #DDD;" title="Trắng tinh khôi"></span>
+                                </div>
                             </div>
                             <div class="event-actions">
-                                <a href="https://maps.google.com" target="_blank" class="btn btn-secondary"><i class="fa-solid fa-map-location-dot"></i> Chỉ đường</a>
-                                <a href="https://calendar.google.com" target="_blank" class="btn btn-outline"><i class="fa-regular fa-calendar-plus"></i> Thêm vào lịch</a>
+                                <a href="https://maps.google.com/?q=Hoàn+Kiếm,+Hà+Nội" target="_blank" class="btn btn-secondary"><i class="fa-solid fa-map-location-dot"></i> Chỉ đường</a>
+                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=L%E1%BB%85+Th%C3%A0nh+H%C3%B4n+-+C%C3%A1+M%E1%BA%ADp+%26+C%C3%A1+%C4%90u%E1%BB%91i&dates=20261010T083000/20261010T113000&details=Tr%C3%A2n+tr%E1%BB%8Dng+k%C3%ADnh+m%E1%BB%9Di+qu%E1%BB%B3+kh%C3%A1ch+%C4%91%E1%BA%BFn+d%E1%BB%B1+L%E1%BB%85+Th%C3%A0nh+H%C3%B4n+c%E1%BB%A7a+ch%C3%BAng+m%C3%ACnh.&location=Ho%C3%A0n+Ki%E1%BA%BFm%2C+H%C3%A0+N%E1%BB%99i" target="_blank" class="btn btn-outline"><i class="fa-regular fa-calendar-plus"></i> Thêm vào lịch</a>
                             </div>
                         </div>
                     </div>
@@ -275,10 +281,16 @@
                             </div>
                             <div class="dress-code-tag">
                                 <strong>Dresscode:</strong> Pastel, Beige, Cream, White
+                                <div class="dress-code-colors">
+                                    <span class="color-circle" style="background-color: #F5EFEB;" title="Pastel"></span>
+                                    <span class="color-circle" style="background-color: #E6D5C3;" title="Beige"></span>
+                                    <span class="color-circle" style="background-color: #FFFDD0;" title="Cream"></span>
+                                    <span class="color-circle" style="background-color: #FFFFFF; border: 1px solid #DDD;" title="White"></span>
+                                </div>
                             </div>
                             <div class="event-actions">
-                                <a href="https://maps.google.com" target="_blank" class="btn btn-primary"><i class="fa-solid fa-map-location-dot"></i> Chỉ đường</a>
-                                <a href="https://calendar.google.com" target="_blank" class="btn btn-outline-white"><i class="fa-regular fa-calendar-plus"></i> Thêm vào lịch</a>
+                                <a href="https://maps.google.com/?q=The+Galleria+Tây+Hồ,+Hà+Nội" target="_blank" class="btn btn-primary"><i class="fa-solid fa-map-location-dot"></i> Chỉ đường</a>
+                                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ti%E1%BB%87c+C%C6%B0%E1%BB%9Bi+-+C%C3%A1+M%E1%BA%ADp+%26+C%C3%A1+%C4%90u%E1%BB%91i&dates=20261010T180000/20261010T213000&details=Tr%C3%A2n+tr%E1%BB%8Dng+k%C3%ADnh+m%E1%BB%9Di+qu%E1%BB%B3+kh%C3%A1ch+%C4%91%E1%BA%BFn+d%E1%BB%B1+Ti%E1%BB%87c+C%C6%B0%E1%BB%9Bi+chung+vui+c%C3%B9ng+ch%C3%BAng+m%C3%ACnh.&location=The+Galleria+-+T%C3%A2y+H%E1%BB%93%2C+H%C3%A0+N%E1%BB%99i" target="_blank" class="btn btn-outline-white"><i class="fa-regular fa-calendar-plus"></i> Thêm vào lịch</a>
                             </div>
                         </div>
                     </div>
@@ -411,12 +423,15 @@
                         <h3>Bức Tường Lời Chúc</h3>
                         <p class="guestbook-desc">Lời chúc mừng của các khách mời thân yêu</p>
                         
-                        <div class="wishes-container" id="wishes-container">
-                            <!-- Wish cards render dynamically here -->
-                            <div class="no-wishes-placeholder">
-                                <i class="fa-regular fa-comment-dots"></i>
-                                <p>Chưa có lời chúc nào. Hãy là người đầu tiên chúc mừng tụi mình nhé!</p>
+                        <div class="wishes-wrapper">
+                            <div class="wishes-container" id="wishes-container">
+                                <!-- Wish cards render dynamically here -->
+                                <div class="no-wishes-placeholder">
+                                    <i class="fa-regular fa-comment-dots"></i>
+                                    <p>Chưa có lời chúc nào. Hãy là người đầu tiên chúc mừng tụi mình nhé!</p>
+                                </div>
                             </div>
+                            <div class="wishes-fade-overlay"></div>
                         </div>
                     </div>
                 </div>
@@ -453,7 +468,7 @@
                         <img src="assets/images/qr-code.png" alt="Mã QR mừng cưới chú rể" class="qr-image">
                         <div class="qr-info">
                             <p><strong>Ngân hàng:</strong> Vietcombank</p>
-                            <p><strong>Số tài khoản:</strong> 1234567890</p>
+                            <p><strong>Số tài khoản:</strong> <span id="groom-acct">1234567890</span> <button type="button" class="copy-btn" data-clipboard-target="#groom-acct" title="Sao chép"><i class="fa-regular fa-copy"></i></button></p>
                             <p><strong>Chủ tài khoản:</strong> CA MAP</p>
                         </div>
                     </div>
@@ -464,7 +479,7 @@
                         <img src="assets/images/qr-code.png" alt="Mã QR mừng cưới cô dâu" class="qr-image">
                         <div class="qr-info">
                             <p><strong>Ngân hàng:</strong> Techcombank</p>
-                            <p><strong>Số tài khoản:</strong> 0987654321</p>
+                            <p><strong>Số tài khoản:</strong> <span id="bride-acct">0987654321</span> <button type="button" class="copy-btn" data-clipboard-target="#bride-acct" title="Sao chép"><i class="fa-regular fa-copy"></i></button></p>
                             <p><strong>Chủ tài khoản:</strong> CA DUOI</p>
                         </div>
                     </div>
@@ -472,13 +487,18 @@
             </div>
         </div>
 
-        <!-- Footer -->
+        <!-- Footer / Thank You Section -->
         <footer class="wedding-footer">
-            <div class="container text-center">
-                <div class="footer-heart">❤</div>
-                <p class="footer-names">Cá Mập &amp; Cá Đuối</p>
-                <p class="footer-thanks">Cảm ơn quý khách đã đến và cùng chia sẻ niềm vui của cuộc đời chúng mình!</p>
-                <p class="footer-copyright">&copy; 2026. Made with love for Cá Mập & Cá Đuối's Wedding.</p>
+            <div class="container">
+                <div class="thank-you-card-wrapper" data-aos="zoom-in">
+                    <div class="thank-you-card">
+                        <div class="footer-heart">❤</div>
+                        <h2 class="thank-you-title">Cảm Ơn Quý Khách</h2>
+                        <p class="footer-names">Cá Mập &amp; Cá Đuối</p>
+                        <p class="footer-thanks">Sự hiện diện và những lời chúc phúc ấm áp của quý khách là niềm vinh hạnh và món quà ý nghĩa nhất dành cho chúng mình!</p>
+                    </div>
+                </div>
+                <p class="footer-copyright text-center">&copy; 2026. Made with love for Cá Mập &amp; Cá Đuối's Wedding.</p>
             </div>
         </footer>
 
@@ -488,6 +508,6 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     
     <!-- Custom JS -->
-    <script src="js/script.js"></script>
+    <script src="js/script.js?v=3"></script>
 </body>
 </html>

@@ -1166,6 +1166,20 @@ p {
     position: relative;
     box-shadow: var(--shadow-lg);
     animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Custom Scrollbar cho modal */
+.registry-modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+.registry-modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+.registry-modal-content::-webkit-scrollbar-thumb {
+    background-color: var(--border-glass);
+    border-radius: 3px;
 }
 
 @keyframes slideUp {
@@ -1238,15 +1252,77 @@ p {
 
 /* --- 13. Footer --- */
 .wedding-footer {
-    padding: 6rem 0;
+    padding: 8rem 0 4rem;
     background-color: var(--bg-secondary);
     border-top: 1px solid var(--border-glass);
 }
 
+.thank-you-card-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+.thank-you-card {
+    background-color: var(--bg-glass);
+    border: 2px double var(--accent-gold);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 4rem 3rem;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    box-shadow: var(--shadow-glass);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.thank-you-card:hover {
+    transform: scale(1.02);
+    border-color: var(--accent-gold-hover);
+}
+
+/* Background soft decorative hearts */
+.thank-you-card::before, .thank-you-card::after {
+    content: "❤";
+    position: absolute;
+    color: rgba(217, 160, 148, 0.08);
+    font-size: 8rem;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.thank-you-card::before {
+    top: -2rem;
+    left: -2rem;
+    transform: rotate(-15deg);
+}
+
+.thank-you-card::after {
+    bottom: -2rem;
+    right: -2rem;
+    transform: rotate(15deg);
+}
+
+.thank-you-card * {
+    position: relative;
+    z-index: 2;
+}
+
+.thank-you-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    color: var(--accent-gold);
+    margin-bottom: 1.5rem;
+}
+
 .footer-heart {
-    font-size: 1.8rem;
+    font-size: 2.2rem;
     color: var(--accent-rose);
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
     animation: heartBeat 2s infinite;
 }
 
@@ -1254,14 +1330,15 @@ p {
     font-family: var(--font-heading);
     font-size: 2.2rem;
     font-weight: 600;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .footer-thanks {
-    font-size: 0.95rem;
+    font-size: 1.05rem;
     color: var(--text-muted);
-    max-width: 500px;
-    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+    max-width: 520px;
+    margin: 0 auto;
 }
 
 .footer-copyright {
@@ -1269,6 +1346,7 @@ p {
     color: var(--text-light);
     text-transform: uppercase;
     letter-spacing: 2px;
+    margin-top: 2rem;
 }
 
 /* --- 14. Scroll Reveal Classes (Intersection Observer) --- */
@@ -1298,19 +1376,14 @@ p {
     transform: translate(0) scale(1);
 }
 
-/* --- 15. Responsive Styling (Mobile First adjustment) --- */
+/* --- 15. Responsive Styling (Mobile & Tablet Optimization) --- */
 @media (max-width: 992px) {
     .rsvp-layout {
         grid-template-columns: 1fr;
         gap: 3rem;
     }
-}
-
-@media (max-width: 768px) {
-    .section-padding {
-        padding: 5rem 0;
-    }
     
+    /* Trục thời gian tình yêu chuyển sang 1 cột sớm hơn để tránh hẹp chữ trên máy tính bảng */
     .timeline-line {
         left: 20px;
     }
@@ -1326,6 +1399,12 @@ p {
         left: 0 !important;
         right: auto !important;
     }
+}
+
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 5rem 0;
+    }
     
     .qr-grid {
         grid-template-columns: 1fr;
@@ -1334,43 +1413,96 @@ p {
     
     .event-actions {
         flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    /* Thu nhỏ phong bì cưới mượt mà bằng CSS transform scale */
+    .envelope-wrapper {
+        transform: scale(0.85);
+        transform-origin: center;
+    }
+    
+    /* Tối ưu hóa lightbox phóng to ảnh trên di động */
+    .lightbox-content {
+        width: 92%;
+        max-height: 80vh;
+    }
+    
+    /* Album ảnh hiển thị 2 cột hiện đại phong cách Instagram trên di động */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .section-padding {
+        padding: 4rem 0;
+    }
+    
+    /* Thu nhỏ đếm ngược thời gian để không bị tràn màn hình */
+    .countdown-container {
+        gap: 0.75rem;
     }
     
     .time-block {
-        min-width: 70px;
-        padding: 0.85rem;
+        min-width: 65px;
+        padding: 0.75rem 0.5rem;
+        border-radius: 8px;
     }
     
     .time-num {
-        font-size: 1.8rem;
+        font-size: 1.5rem;
     }
     
+    .time-label {
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+    }
+    
+    /* Phong bì cưới nhỏ hơn trên điện thoại nhỏ */
     .envelope-wrapper {
-        width: 320px;
-        height: 240px;
+        transform: scale(0.72);
     }
     
-    .envelope-flap {
-        border-left-width: 160px;
-        border-right-width: 160px;
-        border-top-width: 120px;
+    /* Giảm padding các panel kính mờ để tăng diện tích hiển thị nội dung */
+    .couple-card, .event-card, .rsvp-form-card, .wishing-wall-card {
+        padding: 2.5rem 1.5rem;
     }
     
-    .envelope-front {
-        border-left-width: 160px;
-        border-right-width: 160px;
-        border-bottom-width: 120px;
-        border-top-width: 120px;
+    .thank-you-card {
+        padding: 3rem 1.5rem;
+        border-radius: 16px;
     }
     
-    .letter-preview {
-        width: 290px;
-        height: 210px;
-        padding: 1.25rem;
+    .gallery-grid {
+        gap: 0.5rem;
+    }
+
+    /* Xếp chồng nút radio RSVP trên thiết bị di động để tránh hẹp chữ */
+    .radio-group {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 375px) {
+    .envelope-wrapper {
+        transform: scale(0.62);
     }
     
-    .letter-header h3 {
+    .countdown-container {
+        gap: 0.5rem;
+    }
+    
+    .time-block {
+        min-width: 58px;
+        padding: 0.6rem 0.4rem;
+    }
+    
+    .time-num {
         font-size: 1.3rem;
+    }
 }
 
 /* --- 16. Sparkling Particles Effect (Hiệu ứng hạt ánh sáng rơi lung linh) --- */
@@ -1417,4 +1549,70 @@ p {
         opacity: 0;
     }
 }
+
+/* --- 17. Audit Improvements (Cải tiến giao diện) --- */
+.dress-code-colors {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.color-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    transition: var(--transition-fast);
+}
+
+.color-circle:hover {
+    transform: scale(1.15);
+}
+
+/* Copy Account Button styling */
+.copy-btn {
+    background: none;
+    border: none;
+    color: var(--accent-gold);
+    cursor: pointer;
+    margin-left: 0.5rem;
+    font-size: 0.95rem;
+    transition: var(--transition-fast);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.copy-btn:hover {
+    color: var(--accent-gold-hover);
+    background-color: var(--accent-rose-light);
+}
+
+.copy-btn.copied {
+    color: #4CAF50;
+    background-color: rgba(76, 175, 80, 0.1);
+}
+
+/* Fade-out Overlay for Wishing Wall */
+.wishes-wrapper {
+    position: relative;
+}
+
+.wishes-fade-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--bg-glass) 100%);
+    pointer-events: none;
+    border-radius: 0 0 16px 16px;
+    transition: var(--transition-smooth);
+}
+
+.dark-mode .wishes-fade-overlay {
+    background: linear-gradient(180deg, rgba(27, 23, 21, 0) 0%, var(--bg-glass) 100%);
+}
+
 

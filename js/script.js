@@ -468,4 +468,30 @@ document.addEventListener('DOMContentLoaded', () => {
         setInterval(createParticle, 300);
     }
 
+    // --- 10. Copy Bank Account Numbers Logic (Sao chép nhanh số tài khoản) ---
+    const copyButtons = document.querySelectorAll('.copy-btn');
+    copyButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetSelector = btn.getAttribute('data-clipboard-target');
+            const targetEl = document.querySelector(targetSelector);
+            if (!targetEl) return;
+
+            const textToCopy = targetEl.textContent.trim();
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const icon = btn.querySelector('i');
+                icon.className = 'fa-solid fa-check';
+                btn.classList.add('copied');
+                btn.setAttribute('title', 'Đã sao chép!');
+
+                setTimeout(() => {
+                    icon.className = 'fa-regular fa-copy';
+                    btn.classList.remove('copied');
+                    btn.setAttribute('title', 'Sao chép');
+                }, 2000);
+            }).catch(err => {
+                console.error('Lỗi khi sao chép:', err);
+            });
+        });
+    });
+
 });
