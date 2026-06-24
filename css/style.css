@@ -1,0 +1,1420 @@
+/* -------------------------------------------------------------
+   SYSTEM DESIGN & STYLING FOR GEN Z WEDDING LANDING PAGE
+------------------------------------------------------------- */
+
+/* --- 1. Variables & Base Setup --- */
+:root {
+    --bg-primary: #FAF7F2;
+    --bg-secondary: #FFFDF9;
+    --bg-glass: rgba(255, 255, 255, 0.65);
+    --border-glass: rgba(255, 255, 255, 0.3);
+    
+    --text-main: #2C2623;
+    --text-muted: #5C524E;
+    --text-light: #8E827C;
+    
+    --accent-gold: #C5A059;
+    --accent-gold-hover: #A37E3A;
+    --accent-rose: #D9A094;
+    --accent-rose-light: #F6E2DF;
+    
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Outfit', sans-serif;
+    
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 15px -3px rgba(197, 160, 89, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    --shadow-glass: 0 8px 32px 0 rgba(197, 160, 89, 0.08);
+    
+    --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.3s ease;
+}
+
+.dark-mode {
+    --bg-primary: #12100E;
+    --bg-secondary: #1B1715;
+    --bg-glass: rgba(27, 23, 21, 0.75);
+    --border-glass: rgba(255, 255, 255, 0.07);
+    
+    --text-main: #F4EFEB;
+    --text-muted: #D1C7C1;
+    --text-light: #A89B95;
+    
+    --accent-gold: #E5C158;
+    --accent-gold-hover: #F2D57D;
+    --accent-rose: #E6B6AD;
+    --accent-rose-light: #2D2321;
+    
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* --- 2. Global Styles & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+    transition: var(--transition-smooth);
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section-padding {
+    padding: 8rem 0;
+}
+
+.alt-bg {
+    background-color: var(--bg-secondary);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+p {
+    color: var(--text-muted);
+}
+
+/* --- 3. Interactive Envelope Overlay --- */
+.envelope-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s cubic-bezier(0.7, 0, 0.3, 1), visibility 1s;
+}
+
+.envelope-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.envelope-wrapper {
+    perspective: 1000px;
+    width: 380px;
+    height: 280px;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #E2D7CC;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 190px solid transparent;
+    border-right: 190px solid transparent;
+    border-top: 140px solid #D5C7B8;
+    transform-origin: top;
+    transition: transform 0.6s ease 0.2s, z-index 0.1s ease 0.4s;
+    z-index: 3;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 190px solid #EDE4DC;
+    border-right: 190px solid #EDE4DC;
+    border-bottom: 140px solid #EDE4DC;
+    border-top: 140px solid transparent;
+    border-radius: 0 0 8px 8px;
+    z-index: 4;
+}
+
+.envelope-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #DCD0C2;
+    border-radius: 8px;
+    z-index: 1;
+}
+
+.letter-preview {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 350px;
+    height: 250px;
+    background-color: #FFFDF9;
+    border-radius: 4px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    z-index: 2;
+    transition: transform 0.6s ease 0.4s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    border: 1px double var(--accent-gold);
+}
+
+.letter-header .wedding-tag {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.letter-header h3 {
+    font-size: 1.6rem;
+    color: #4A3E3D;
+    line-height: 1.3;
+}
+
+.letter-body p {
+    font-size: 0.9rem;
+    color: #6C5F5E;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+}
+
+.letter-date {
+    font-family: var(--font-heading);
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+.wax-seal {
+    position: absolute;
+    top: calc(50% - 25px);
+    left: calc(50% - 25px);
+    width: 50px;
+    height: 50px;
+    background-color: #B22222;
+    background-image: radial-gradient(circle, #D32F2F, #8B0000);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    transition: transform 0.3s ease, opacity 0.5s ease 0.6s;
+}
+
+.seal-heart {
+    color: #FFF;
+    font-size: 1.3rem;
+}
+
+.seal-tip {
+    position: absolute;
+    bottom: -35px;
+    background: rgba(0,0,0,0.7);
+    color: #FFF;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.envelope-wrapper:hover .seal-tip {
+    opacity: 1;
+}
+
+.envelope-wrapper:hover .wax-seal {
+    transform: scale(1.1);
+}
+
+/* Open Animation state triggers */
+.envelope-wrapper.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-wrapper.open .letter-preview {
+    transform: translateY(-90px) scale(1.03);
+    z-index: 4;
+}
+
+.envelope-wrapper.open .wax-seal {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- 4. Floating Elements & Controls --- */
+.music-toggle-btn, .theme-toggle-btn {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--accent-gold);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.25rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    z-index: 999;
+    transition: var(--transition-fast);
+}
+
+.music-toggle-btn:hover, .theme-toggle-btn:hover {
+    transform: scale(1.1);
+    color: var(--accent-gold-hover);
+    background-color: var(--bg-secondary);
+}
+
+.music-toggle-btn {
+    bottom: 2rem;
+    right: 2rem;
+}
+
+.theme-toggle-btn {
+    bottom: 6rem;
+    right: 2rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Vinyl rotation animation */
+.disc-icon {
+    transition: transform 0.5s ease;
+}
+
+.music-playing .disc-icon {
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- 5. Hero Cover Section --- */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: url('../assets/images/couple-cover.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #FFF;
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(18, 16, 14, 0.4) 0%, rgba(18, 16, 14, 0.7) 100%);
+    z-index: 1;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 0 1.5rem;
+    max-width: 800px;
+}
+
+.hero-subtitle {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    display: block;
+    margin-bottom: 1.5rem;
+    color: var(--accent-gold);
+    font-weight: 500;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero-date {
+    display: inline-block;
+    background: rgba(18, 16, 14, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.6rem 1.6rem;
+    border-radius: 30px;
+    font-size: clamp(0.9rem, 2.2vw, 1.25rem);
+    letter-spacing: 2px;
+    margin-bottom: 3.5rem;
+    color: #FFF;
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Countdown Timer */
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+}
+
+.time-block {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 1.25rem;
+    border-radius: 12px;
+    min-width: 85px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+.time-num {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 700;
+    display: block;
+    line-height: 1.1;
+    color: #FFF;
+}
+
+.time-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    display: block;
+    opacity: 0.8;
+}
+
+.scroll-down-indicator {
+    cursor: pointer;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    transition: var(--transition-fast);
+}
+
+.scroll-down-indicator:hover {
+    opacity: 1;
+    color: var(--accent-gold);
+}
+
+.scroll-down-indicator span {
+    display: block;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.bounce {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-8px); }
+    60% { transform: translateY(-4px); }
+}
+
+/* --- 6. Section Titles --- */
+.section-title-wrapper {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: "❤";
+    font-size: 1rem;
+    color: var(--accent-gold);
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.section-subtitle {
+    font-size: 1rem;
+    color: var(--text-light);
+    letter-spacing: 1px;
+}
+
+/* --- 7. The Couple Section --- */
+.couple-cards {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.couple-card {
+    background-color: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: var(--shadow-glass);
+    transition: var(--transition-smooth);
+}
+
+.couple-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-gold);
+}
+
+.couple-img-wrapper {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin: 0 auto 2.5rem;
+    overflow: hidden;
+    border: 4px solid var(--bg-secondary);
+    box-shadow: var(--shadow-md);
+}
+
+.couple-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.couple-card:hover .couple-img {
+    transform: scale(1.08);
+}
+
+.couple-info h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.couple-role {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent-gold);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.couple-bio {
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+.couple-socials a {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    margin: 0 0.75rem;
+    transition: var(--transition-fast);
+}
+
+.couple-socials a:hover {
+    color: var(--accent-gold);
+}
+
+.couple-divider {
+    font-size: 2rem;
+    color: var(--accent-rose);
+}
+
+.beat-heart {
+    animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    70% { transform: scale(1); }
+}
+
+/* --- 8. Timeline Section --- */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background-color: var(--border-glass);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    padding-left: 4rem;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    padding-right: 4rem;
+    text-align: right;
+}
+
+.timeline-icon {
+    position: absolute;
+    top: 2rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bg-secondary);
+    border: 2px solid var(--accent-gold);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--accent-gold);
+    z-index: 2;
+    transition: var(--transition-fast);
+}
+
+.timeline-item:nth-child(even) .timeline-icon {
+    left: -20px;
+}
+
+.timeline-item:nth-child(odd) .timeline-icon {
+    right: -20px;
+}
+
+.timeline-item:hover .timeline-icon {
+    background-color: var(--accent-gold);
+    color: #FFF;
+    transform: scale(1.1);
+}
+
+.timeline-content {
+    background-color: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-smooth);
+}
+
+.timeline-item:hover .timeline-content {
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-gold);
+}
+
+.timeline-date {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.timeline-content p {
+    font-size: 0.95rem;
+}
+
+/* --- 9. Event Details Section --- */
+.events-grid {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.event-card {
+    background-color: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 3.5rem 2.5rem;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: var(--shadow-glass);
+    transition: var(--transition-smooth);
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-card.highlighted {
+    background: linear-gradient(135deg, var(--bg-glass) 0%, rgba(197, 160, 89, 0.05) 100%);
+    border-color: rgba(197, 160, 89, 0.4);
+}
+
+.event-card.highlighted:hover {
+    border-color: var(--accent-gold);
+}
+
+.event-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.event-icon {
+    font-size: 2.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+}
+
+.event-header h3 {
+    font-size: 1.8rem;
+}
+
+.event-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.event-info-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.95rem;
+}
+
+.event-info-row i {
+    font-size: 1.25rem;
+    color: var(--accent-gold);
+    width: 25px;
+    text-align: center;
+}
+
+.dress-code-tag {
+    background-color: var(--accent-rose-light);
+    color: var(--text-main);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    text-align: center;
+    border: 1px dashed var(--accent-rose);
+}
+
+.event-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* Button UI */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    text-decoration: none;
+    flex: 1;
+}
+
+.btn-primary {
+    background-color: var(--accent-gold);
+    color: #FFF;
+    border: 1px solid var(--accent-gold);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-gold-hover);
+    border-color: var(--accent-gold-hover);
+}
+
+.btn-secondary {
+    background-color: var(--accent-rose);
+    color: #FFF;
+    border: 1px solid var(--accent-rose);
+}
+
+.btn-secondary:hover {
+    opacity: 0.9;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+}
+
+.btn-outline:hover {
+    background-color: var(--accent-gold);
+    color: #FFF;
+}
+
+.btn-outline-white {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-glass);
+}
+
+.btn-outline-white:hover {
+    background-color: var(--bg-secondary);
+}
+
+.btn-block {
+    width: 100%;
+    display: flex;
+}
+
+/* --- 10. Photo Gallery Section --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.gallery-hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(44, 38, 35, 0.4);
+    opacity: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFF;
+    font-size: 1.5rem;
+    transition: var(--transition-fast);
+}
+
+.gallery-item:hover .gallery-img {
+    transform: scale(1.08);
+}
+
+.gallery-item:hover .gallery-hover-overlay {
+    opacity: 1;
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    padding-top: 4rem;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(18, 16, 14, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+.lightbox-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+    animation: zoom 0.3s ease;
+}
+
+@keyframes zoom {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2.5rem;
+    color: #FFF;
+    font-size: 2.5rem;
+    font-weight: 300;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.lightbox-close:hover {
+    color: var(--accent-gold);
+}
+
+.lightbox-caption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #CCC;
+    padding: 10px 0;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+}
+
+/* --- 11. RSVP Section --- */
+.rsvp-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.rsvp-form-card, .wishing-wall-card {
+    background-color: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 3.5rem 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-glass);
+}
+
+.rsvp-form-card h3, .wishing-wall-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.guestbook-desc {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+/* Forms styling */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+}
+
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background-color: rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-main);
+    transition: var(--transition-fast);
+}
+
+.dark-mode .form-group input[type="text"],
+.dark-mode .form-group input[type="tel"],
+.dark-mode .form-group select,
+.dark-mode .form-group textarea {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+    background-color: var(--bg-secondary);
+}
+
+/* Radio check button designs */
+.radio-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    flex: 1;
+    background-color: var(--bg-primary);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-glass);
+    transition: var(--transition-fast);
+}
+
+.radio-label input {
+    accent-color: var(--accent-gold);
+}
+
+.radio-label:hover {
+    border-color: var(--accent-gold);
+}
+
+/* Wishes Guestbook Scroll list */
+.wishes-container {
+    max-height: 480px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+/* Custom Scrollbar for guestbook */
+.wishes-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.wishes-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.wishes-container::-webkit-scrollbar-thumb {
+    background-color: var(--border-glass);
+    border-radius: 3px;
+}
+
+.wish-card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-glass);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+    transition: var(--transition-fast);
+}
+
+.wish-card:hover {
+    border-color: var(--accent-rose);
+}
+
+.wish-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.wish-name {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.wish-tag {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+    background-color: var(--accent-rose-light);
+    color: var(--text-main);
+}
+
+.wish-text {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+.no-wishes-placeholder {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-light);
+}
+
+.no-wishes-placeholder i {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.5;
+}
+
+/* --- 12. Registry / Hộp Mừng Cưới --- */
+.registry-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.registry-buttons .btn {
+    max-width: 320px;
+}
+
+/* Modal Popup */
+.registry-modal {
+    display: none;
+    position: fixed;
+    z-index: 10001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(18, 16, 14, 0.7);
+    backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.registry-modal.open {
+    display: flex;
+}
+
+.registry-modal-content {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+    padding: 3rem;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 720px;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.registry-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: var(--transition-fast);
+}
+
+.registry-close:hover {
+    color: var(--accent-gold);
+}
+
+.registry-modal-content h3 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.registry-tip {
+    font-size: 0.95rem;
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 3rem;
+}
+
+.qr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+}
+
+.qr-card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.qr-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-gold);
+}
+
+.qr-image {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    margin: 0 auto 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-glass);
+}
+
+.qr-info p {
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-muted);
+}
+
+/* --- 13. Footer --- */
+.wedding-footer {
+    padding: 6rem 0;
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-glass);
+}
+
+.footer-heart {
+    font-size: 1.8rem;
+    color: var(--accent-rose);
+    margin-bottom: 1rem;
+    animation: heartBeat 2s infinite;
+}
+
+.footer-names {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.footer-thanks {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+}
+
+.footer-copyright {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- 14. Scroll Reveal Classes (Intersection Observer) --- */
+[data-aos] {
+    opacity: 0;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-aos="fade-up"] {
+    transform: translateY(40px);
+}
+
+[data-aos="fade-right"] {
+    transform: translateX(-40px);
+}
+
+[data-aos="fade-left"] {
+    transform: translateX(40px);
+}
+
+[data-aos="zoom-in"] {
+    transform: scale(0.92);
+}
+
+[data-aos].aos-animate {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* --- 15. Responsive Styling (Mobile First adjustment) --- */
+@media (max-width: 992px) {
+    .rsvp-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 5rem 0;
+    }
+    
+    .timeline-line {
+        left: 20px;
+    }
+    
+    .timeline-item {
+        width: 100%;
+        padding-left: 3rem !important;
+        padding-right: 0 !important;
+        text-align: left !important;
+    }
+    
+    .timeline-icon {
+        left: 0 !important;
+        right: auto !important;
+    }
+    
+    .qr-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .event-actions {
+        flex-direction: column;
+    }
+    
+    .time-block {
+        min-width: 70px;
+        padding: 0.85rem;
+    }
+    
+    .time-num {
+        font-size: 1.8rem;
+    }
+    
+    .envelope-wrapper {
+        width: 320px;
+        height: 240px;
+    }
+    
+    .envelope-flap {
+        border-left-width: 160px;
+        border-right-width: 160px;
+        border-top-width: 120px;
+    }
+    
+    .envelope-front {
+        border-left-width: 160px;
+        border-right-width: 160px;
+        border-bottom-width: 120px;
+        border-top-width: 120px;
+    }
+    
+    .letter-preview {
+        width: 290px;
+        height: 210px;
+        padding: 1.25rem;
+    }
+    
+    .letter-header h3 {
+        font-size: 1.3rem;
+}
+
+/* --- 16. Sparkling Particles Effect (Hiệu ứng hạt ánh sáng rơi lung linh) --- */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9998; /* Dưới lớp phủ mở thiệp (9999) nhưng trên toàn bộ nội dung khác */
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    top: -10px;
+    background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,223,137,0.85) 40%, rgba(255,223,137,0) 80%);
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 8px rgba(255, 223, 137, 0.8), 0 0 16px rgba(255, 223, 137, 0.4);
+    animation: fallAndSway linear forwards;
+}
+
+/* Custom cho chế độ dark mode để hạt ánh sáng nổi bật có màu vàng gold đậm hơn */
+.dark-mode .particle {
+    background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(229,193,88,0.9) 50%, rgba(229,193,88,0) 100%);
+    box-shadow: 0 0 10px rgba(229, 193, 88, 0.9), 0 0 20px rgba(229, 193, 88, 0.4);
+}
+
+@keyframes fallAndSway {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: var(--p-opacity, 0.7);
+    }
+    90% {
+        opacity: var(--p-opacity, 0.7);
+    }
+    100% {
+        transform: translateY(105vh) translateX(var(--sway-distance, 50px)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
